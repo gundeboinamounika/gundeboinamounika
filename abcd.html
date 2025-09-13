@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adaptive Learning Management System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #4a90e2;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    main { padding: 2rem; }
+    section {
+      background: white;
+      margin: 1rem auto;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      max-width: 700px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .disabled-btn {
+      background: gray;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      cursor: not-allowed;
+      border-radius: 5px;
+    }
+    .quiz h3 { margin-top: 1.2rem; }
+    .quiz label {
+      display: block;
+      margin: 0.4rem 0;
+    }
+    .bar {
+      width: 100%;
+      background: #ddd;
+      border-radius: 20px;
+      margin-top: 0.5rem;
+    }
+    .fill {
+      background: #4a90e2;
+      color: white;
+      padding: 0.2rem;
+      border-radius: 20px;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #eee;
+      margin-top: 2rem;
+    }
+    /* simple “tabs” for single-page navigation */
+    .tabcontent { display: none; }
+    .tabcontent.active { display: block; }
+    .tabs button {
+      margin: 0.2rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      background: #4a90e2;
+      color: #fff;
+      cursor: pointer;
+    }
+    .tabs button.active {
+      background: #357ab8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Adaptive Learning Management System</h1>
+    <div class="tabs">
+      <button class="active" onclick="showTab('home', this)">Home</button>
+      <button onclick="showTab('quiz', this)">Assessment</button>
+      <button onclick="showTab('dash', this)">Dashboard</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Upload -->
+    <section id="home" class="tabcontent active">
+      <h2>Upload Study Material</h2>
+      <p>Select a PDF or text file to start learning.</p>
+      <input type="file" disabled>
+      <button class="disabled-btn">Upload (Demo Only)</button>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Document Processing</li>
+        <li>Automated Assessments</li>
+        <li>Performance Analytics</li>
+        <li>Personalized Recommendations</li>
+      </ul>
+    </section>
+
+    <!-- Assessment -->
+    <section id="quiz" class="tabcontent">
+      <h2>Quick Quiz</h2>
+      <form class="quiz">
+        <h3>1. The derivative of sin(x) is:</h3>
+        <label><input type="radio" name="q1"> cos(x)</label>
+        <label><input type="radio" name="q1"> -sin(x)</label>
+        <label><input type="radio" name="q1"> sin(x)</label>
+
+        <h3>2. HTML stands for:</h3>
+        <label><input type="radio" name="q2"> Hyper Text Markup Language</label>
+        <label><input type="radio" name="q2"> High Transfer Machine Learning</label>
+        <label><input type="radio" name="q2"> Hyperlinks Text Making Lines</label>
+
+        <button class="disabled-btn">Submit (Demo Only)</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dash" class="tabcontent">
+      <h2>Your Learning Dashboard</h2>
+      <h3>Progress</h3>
+      <div class="bar"><div class="fill" style="width:70%;">70%</div></div>
+
+      <h3>Recommended Next Steps</h3>
+      <ul>
+        <li>Revise “Continuity & Limits”</li>
+        <li>Take Practice Quiz 2</li>
+        <li>Read Chapter 3: Derivatives</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>&copy; 2025 Your College Hackathon Team</footer>
+
+  <script>
+    function showTab(id, btn){
+      document.querySelectorAll('.tabcontent').forEach(el=>el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
